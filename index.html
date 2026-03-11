@@ -1,0 +1,77 @@
+<style>
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input[type="text"], input[type="number"], select { 
+        width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; 
+    }
+    .card-form { border: 1px solid #ddd; padding: 20px; border-radius: 10px; background: #fafafa; margin-top: 20px; }
+    .checkbox-group { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 15px 0; }
+    .total-display { background: #2c3e50; color: #fff; padding: 10px; text-align: center; border-radius: 5px; margin-top: 10px; font-size: 18px; }
+</style>
+
+<div class="card-form">
+    <h3>📝 Formulir Setor Gmail / Pendaftaran</h3>
+    <form id="kyruzForm">
+        <div class="form-group">
+            <label>Nama Pengguna / Username Telegram</label>
+            <input type="text" id="username" placeholder="Contoh: @UserKyruz" required>
+        </div>
+
+        <div class="form-group">
+            <label>Jumlah Akun Gmail yang Disetor</label>
+            <input type="number" id="jmlAkun" placeholder="Masukkan jumlah akun" min="1" oninput="hitungSaldo()">
+        </div>
+
+        <div class="form-group">
+            <label>Metode Penarikan (Min. Rp5.000)</label>
+            <select id="metode">
+                <option value="DANA">DANA</option>
+                <option value="QRIS">QRIS</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nomor DANA / ID Penerima</label>
+            <input type="text" id="nomorDana" placeholder="08xxxxxx" required>
+        </div>
+
+        <div class="total-display">
+            Estimasi Saldo: <span id="estimasi">Rp0</span>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="agree" required>
+            <label for="agree">Saya sudah bertanya & setuju dengan <b>Rules Admin</b> (0882-4627-8818)</label>
+        </div>
+
+        <button type="button" onclick="kirimData()" class="btn" style="width: 100%; border: none; cursor: pointer;">
+            Kirim Data ke Admin via WhatsApp
+        </button>
+    </form>
+</div>
+
+<script>
+    function hitungSaldo() {
+        const jml = document.getElementById('jmlAkun').value || 0;
+        const total = jml * 2500;
+        document.getElementById('estimasi').innerText = "Rp" + total.toLocaleString('id-ID');
+    }
+
+    function kirimData() {
+        const user = document.getElementById('username').value;
+        const jml = document.getElementById('jmlAkun').value;
+        const metode = document.getElementById('metode').value;
+        const nomor = document.getElementById('nomorDana').value;
+        const agree = document.getElementById('agree').checked;
+
+        if(!user || !jml || !nomor || !agree) {
+            alert("Harap isi semua data dan setujui rules!");
+            return;
+        }
+
+        // Format pesan WhatsApp
+        const pesan = `Halo Admin Kyruz Gmail,%0A%0ASaya ingin menyetor akun:%0A- Username: ${user}%0A- Jumlah Akun: ${jml}%0A- Metode: ${metode}%0A- Nomor/ID: ${nomor}%0A%0ASaya sudah setuju dengan semua Rules yang berlaku.`;
+        
+        window.open(`https://wa.me/6288246278818?text=${pesan}`, '_blank');
+    }
+              </script>
